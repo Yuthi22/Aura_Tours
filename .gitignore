@@ -1,0 +1,6 @@
+# Local admin login (see admin_config.example.php)
+admin_config.php
+
+# Review photos uploaded by visitors
+uploads/*
+!uploads/.htaccess

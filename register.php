@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         elseif ($type == 'tourist') {
             $name = $_POST['title'] . " " . $_POST['fullname'];
 
-            $stmt = $pdo->prepare("INSERT INTO tourist (name, email, passport, nationality, gender, language, address) VALUES (?,?,?,?,?,?,?)");
+            $stmt = $pdo->prepare("INSERT INTO tourist (name, email, passport, nationality, gender, language, address, message) VALUES (?,?,?,?,?,?,?,?)");
 
             $stmt->execute([
                 $name,
@@ -25,14 +25,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_POST['nationality'],
                 $_POST['gender'],
                 $_POST['language'],
-                $_POST['address']
+                $_POST['address'],
+                $_POST['message']
             ]);
         }
 
         elseif ($type == 'vehicle') {
             $name = $_POST['title'] . " " . $_POST['fullname'];
 
-            $stmt = $pdo->prepare("INSERT INTO vehicle (name, email, nic, license, vehicle_type, reg_no, yoe, address) VALUES (?,?,?,?,?,?,?,?)");
+            $stmt = $pdo->prepare("INSERT INTO vehicle (name, email, nic, license, vehicleType, regNo, yoe, address) VALUES (?,?,?,?,?,?,?,?)");
 
             $stmt->execute([
                 $name,
@@ -102,7 +103,7 @@ setTimeout(() => {
     <!-- Guide Form -->
     <div class="form-section active" id="guide-form">
         <div class="card1">
-            <form action="s.php" method="POST">
+            <form action="register.php" method="POST">
                 <input type="hidden" name="form_type" value="guide">
                 <div class="form-grid">
                     <div class="row-title">
@@ -182,7 +183,7 @@ setTimeout(() => {
     <!-- Tourist Form -->
     <div class="form-section" id="tourist-form">
 <div class="card1">
-<form action="s.php" method="POST">
+<form action="register.php" method="POST">
     <input type="hidden" name="form_type" value="tourist">
 
 <div class="form-grid">
@@ -265,7 +266,7 @@ setTimeout(() => {
     <!-- Vehicle Form --> 
      <div class="form-section" id="vehicle-form"> 
       <div class="card1"> 
-        <form action="s.php" method="POST">
+        <form action="register.php" method="POST">
          <input type="hidden" name="form_type" value="vehicle">
          <div class="form-grid"> 
           <div class="row-title"> <div class="field"> 

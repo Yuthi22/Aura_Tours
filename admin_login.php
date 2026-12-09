@@ -1,9 +1,11 @@
 <?php
 session_start();
 
-// Hardcoded admin credentials
-define('ADMIN_USER', 'admin');
-define('ADMIN_PASS', 'auratours2024');
+// Admin credentials live in admin_config.php, which is kept out of git (see admin_config.example.php)
+if (!file_exists(__DIR__ . '/admin_config.php')) {
+    die('Admin login is not set up yet. Copy admin_config.example.php to admin_config.php and set a password.');
+}
+require __DIR__ . '/admin_config.php';
 
 $error = '';
 
@@ -11,7 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
-    if ($username === ADMIN_USER && $password === ADMIN_PASS) {
+    if ($username === ADMIN_USER && password_verify($password, ADMIN_PASS_HASH)) {
+        session_regenerate_id(true);
         $_SESSION['admin_logged_in'] = true;
         $_SESSION['admin_user'] = $username;
         header('Location: admin.php');

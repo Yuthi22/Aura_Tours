@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $siteTitle; ?></title>
+    <title>AuraTour</title>
     <link rel="stylesheet" href="CSS/homestyle.css">
 </head>
 <body style="background-image: url('images/bg3.png'); background-size: cover; background-position: center; ">
@@ -12,7 +12,6 @@
     <div class="navbar"> 
         <div class="logo">Aura <span>Tours</span>
         <h5 style="color:rgb(255, 255, 255);">www.auratour.lk</h5>
-            <h5 style="color:rgb(255, 255, 255);"><?php echo $domain; ?></h5>
         </div>
         <nav>
             <a href="home.php">HOME</a>
@@ -110,8 +109,13 @@
         <h2>Real Experiences</h2>
 
         <?php
+        if (isset($_GET['status']) && $_GET['status'] == "success") {
+            echo "<p>Thank you! Your review will appear here once it has been approved.</p>";
+        }
+
+        // Only show reviews an admin has approved
         $conn = new mysqli("localhost", "root", "", "aura_tours");
-        $result = $conn->query("SELECT * FROM reviews ORDER BY id DESC LIMIT 5");
+        $result = $conn->query("SELECT * FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 5");
 
         if ($result->num_rows > 0) {
             $reviews = [];
@@ -132,7 +136,7 @@
                 echo "<h4>\"" . htmlspecialchars($row['title']) . "\"</h4>";
                 
                 if (!empty($row['image_path'])) {
-                    echo "<img src='" . $row['image_path'] . "' class='review-img' style='width:150px; border-radius:10px;'>";
+                    echo "<img src='" . htmlspecialchars($row['image_path']) . "' class='review-img' style='width:150px; border-radius:10px;'>";
                 }
                 
                 echo "<p>" . htmlspecialchars($row['review']) . "</p>";
