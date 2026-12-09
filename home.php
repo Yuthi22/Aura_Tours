@@ -30,7 +30,7 @@
     </div>
 
     <div class="container2"> 
-        <img src="images/train.jpg" style="width:1470px;height:600px;">
+        <img src="images/train.jpg" alt="Train on the Nine Arch Bridge, Ella" style="display:block;width:100%;height:600px;object-fit:cover;">
         <div class="text">
             <h1>Travel <br>With Us</h1>
             <p>Aura Tours</p>
@@ -50,16 +50,16 @@
 
      <div class="slider">
     <div class="slide-track">
-        <div class="slide"><img src="images/ella.jpeg"></div>
-        <div class="slide"><img src="images/WELIGAMA.jpg"></div>
-        <div class="slide"><img src="images/sigiriya.jpg"></div>
-        <div class="slide"><img src="images/kandy.jpeg"></div>
+        <div class="slide"><img src="images/ella.jpeg" alt="Ella"></div>
+        <div class="slide"><img src="images/WELIGAMA.jpg" alt="Weligama"></div>
+        <div class="slide"><img src="images/sigiriya.jpg" alt="Sigiriya"></div>
+        <div class="slide"><img src="images/kandy.jpeg" alt="Kandy"></div>
 
         <!-- duplicate for smooth loop -->
-        <div class="slide"><img src="images/ella.jpeg"></div>
-        <div class="slide"><img src="images/WELIGAMA.jpg"></div>
-        <div class="slide"><img src="images/sigiriya.jpg"></div>
-        <div class="slide"><img src="images/kandy.jpeg"></div>
+        <div class="slide"><img src="images/ella.jpeg" alt="Ella"></div>
+        <div class="slide"><img src="images/WELIGAMA.jpg" alt="Weligama"></div>
+        <div class="slide"><img src="images/sigiriya.jpg" alt="Sigiriya"></div>
+        <div class="slide"><img src="images/kandy.jpeg" alt="Kandy"></div>
     </div>
 </div>
 

@@ -13,7 +13,9 @@ body {
 .navbar {
     position: fixed;
     top: 0;
-    width: 95%;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box; /* keep the padding inside the screen width so the page doesn't scroll sideways */
     padding: 10px 40px;
 
     display: flex;
@@ -128,6 +130,42 @@ body {
     border-radius: 2px;
     box-shadow: 0 2px 1px rgba(0,0,0,0.1);
     transition: 0.3s;
+}
+
+/* POPULAR DESTINATIONS SLIDER - images move sideways in a loop */
+.slider{
+    overflow: hidden;
+    width: 100%;
+    padding: 20px 0 40px;
+}
+
+.slide-track{
+    display: flex;
+    width: max-content;
+    animation: slideLeft 30s linear infinite;
+}
+
+.slider:hover .slide-track{
+    animation-play-state: paused;
+}
+
+.slide{
+    margin-right: 25px;
+}
+
+.slide img{
+    display: block;
+    width: 350px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* The track holds every image twice, so moving it by half loops without a jump */
+@keyframes slideLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 .counter{
